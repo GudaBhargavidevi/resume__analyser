@@ -5,84 +5,230 @@
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
           rel="stylesheet">
+
+    <style>
+        body{
+            background-color:#f4f6f9;
+        }
+
+        .card{
+            border:none;
+            border-radius:15px;
+            box-shadow:0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .progress{
+            height:25px;
+        }
+
+        .badge{
+            font-size:14px;
+            padding:10px;
+        }
+
+        pre{
+            white-space:pre-wrap;
+            word-wrap:break-word;
+            font-size:14px;
+        }
+    </style>
+
 </head>
 
 <body>
 
-<div class="container mt-5">
+<div class="container mt-4">
 
-    <h1 class="text-center mb-4">
-        Resume Analysis Report
-    </h1>
+    <div class="text-white p-4 rounded mb-4 text-center"
+         style="background:linear-gradient(135deg,#0d6efd,#6610f2);">
 
-    <!-- Resume Score -->
-    <div class="alert alert-success">
-        <h3>Resume Score: {{ score }}%</h3>
+        <h1>📄 Resume Analyzer</h1>
+
+        <p class="mb-0">
+            AI-Based Resume Analysis Report
+        </p>
+
     </div>
 
-    <!-- Feedback -->
-    <div class="alert alert-info">
-        <h4>Feedback</h4>
-        <p>{{ feedback }}</p>
-    </div>
-
-    <!-- Skills -->
     <div class="card mb-4">
-        <div class="card-header">
-            <h4>Detected Skills</h4>
-        </div>
 
         <div class="card-body">
 
+            <h3>📊 Resume Score</h3>
+
+            <h2 class="text-success">
+                {{ score }}%
+            </h2>
+
+            <div class="progress">
+
+                <div class="progress-bar progress-bar-striped progress-bar-animated"
+                     role="progressbar"
+                     style="width: {{ score }}%;">
+
+                    {{ score }}%
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="alert alert-secondary">
+
+        <strong>Total Skills Found:</strong>
+
+        {{ skill_count }}
+
+    </div>
+
+    <div class="card mb-4">
+
+        <div class="card-body">
+
+            <h3>📋 Feedback</h3>
+
+            <div class="alert alert-info">
+
+                {{ feedback }}
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="card mb-4">
+
+        <div class="card-body">
+
+            <h3>📈 Resume Strength</h3>
+
+            <h4 class="text-primary">
+
+                {{ strength }}
+
+            </h4>
+
+        </div>
+
+    </div>
+
+    <div class="card mb-4">
+
+        <div class="card-body">
+
+            <h3>🤖 ATS Compatibility Score</h3>
+
+            <h4 class="text-success">
+
+                {{ ats_score }}%
+
+            </h4>
+
+        </div>
+
+    </div>
+
+    <div class="card mb-4">
+
+        <div class="card-body">
+
+            <h3>💡 Recommendations</h3>
+
+            <ul>
+
+                {% for item in suggestions %}
+
+                    <li>{{ item }}</li>
+
+                {% empty %}
+
+                    <li>No recommendations. Resume looks good.</li>
+
+                {% endfor %}
+
+            </ul>
+
+        </div>
+
+    </div>
+
+    <div class="card mb-4">
+
+        <div class="card-body">
+
+            <h3>✅ Detected Skills</h3>
+
             {% for skill in skills %}
-                <span class="badge bg-primary p-2 m-1">
+
+                <span class="badge bg-success m-1">
+
                     {{ skill }}
+
                 </span>
+
             {% endfor %}
 
         </div>
+
     </div>
 
-    <!-- Missing Skills -->
     <div class="card mb-4">
-        <div class="card-header">
-            <h4>Missing Skills</h4>
-        </div>
 
         <div class="card-body">
 
+            <h3>❌ Missing Skills</h3>
+
             {% if missing_skills %}
 
-                <ul>
-                    {% for skill in missing_skills %}
-                        <li>{{ skill }}</li>
-                    {% endfor %}
-                </ul>
+                {% for skill in missing_skills %}
+
+                    <span class="badge bg-danger m-1">
+
+                        {{ skill }}
+
+                    </span>
+
+                {% endfor %}
 
             {% else %}
 
                 <p class="text-success">
+
                     No Missing Skills Found
+
                 </p>
 
             {% endif %}
 
         </div>
+
     </div>
 
-    <!-- Resume Content -->
-    <div class="card">
-        <div class="card-header">
-            <h4>Resume Content</h4>
-        </div>
+    <div class="card mb-4">
 
         <div class="card-body">
 
-            <pre style="white-space: pre-wrap;">
-{{ text }}
-            </pre>
+            <h3>📄 Resume Content</h3>
+
+            <pre>{{ text }}</pre>
 
         </div>
+
+    </div>
+
+    <div class="text-center mb-5">
+
+        <a href="/"
+           class="btn btn-primary btn-lg">
+
+            Analyze Another Resume
+
+        </a>
+
     </div>
 
 </div>
